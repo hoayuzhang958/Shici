@@ -1,3 +1,4 @@
+import './pdf-compat.js';
 import {$,esc,icon,call,toast,dialog} from './ui.js';
 import {initPress,issueId,highlightIssue,articleHTML,bindArticle} from './press.js';
 const sample={id:'example',title:'A Walk Before Work',kind:'demo',pos:'{}'};
@@ -100,7 +101,7 @@ export async function openBook(id,anchor=null){
     if(isPdf){
       if(!engine){
         engine=await import('./lib/pdf.min.js');
-        engine.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.js',import.meta.url).href;
+        engine.GlobalWorkerOptions.workerSrc=new URL('./pdf-worker.js',import.meta.url).href;
       }
       if(seq!==loadId)return;
       const base=new URL('./lib/',import.meta.url).href;
