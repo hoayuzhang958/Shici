@@ -1,0 +1,58 @@
+/* The dictionary is a single reading margin, with the same highlight as the article. */
+#entry{min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable;overflow-wrap:anywhere}
+#entry .termTop{display:flex;align-items:center;justify-content:space-between;min-height:32px}
+#entry .termKind,#entry h3{font:600 .84rem/1.4 var(--font);color:var(--mute);margin:0}
+#entry h3{display:flex;align-items:center;gap:8px;justify-content:space-between;color:var(--ink)}
+#entry .english{font:600 2rem/1.14 var(--font-serif);letter-spacing:-.028em;margin:5px 0 7px;color:var(--ink)}
+#entry .english button{letter-spacing:inherit}
+#entry .phonetic{font:1.02rem/1.4 "Segoe UI",sans-serif}
+#entry .variant{font-size:.81rem}
+#entry .pronunciation{display:flex;gap:6px 13px;align-items:baseline;color:var(--mute);flex-wrap:wrap}
+#entry #keep{display:flex;align-items:center;gap:5px;color:var(--accent-link);background:var(--tint);border-radius:100px;min-height:32px;width:auto;font-size:.82rem;padding:4px 12px;margin:0}
+#entry #keep .glyph{width:16px;height:16px}
+#entry #keep:hover{box-shadow:inset 0 0 0 1px var(--accent-link)}
+#entry .explainAction{margin:18px 0 15px}
+#entry #explain{width:100%;font-weight:600;gap:7px;min-height:40px;border-radius:12px;display:flex}
+#entry .explainAction p{color:var(--mute);text-align:center;font-size:.78rem;line-height:1.5;margin:8px 0 0}
+#entry .explainAction .aiError{color:var(--ink);text-align:left}
+#entry .aiSense{margin:19px 0 15px;padding:11px 14px 12px;background:var(--tint);border-radius:14px}
+#entry .aiSense h3{color:var(--accent-link)}
+#entry .aiSense p{font-size:.97rem;line-height:1.68;margin:6px 0 0;color:var(--ink);white-space:pre-wrap}
+#entry .aiSense small{display:flex;align-items:center;gap:4px;color:var(--mute);font-size:.76rem}
+#entry .aiSense .glyph{width:14px;height:14px}
+#entry .dictSection,#entry .localDef{padding:16px 0 0;margin:16px 0 0;border-top:1px solid var(--line)}
+#entry .aiSense+.dictSection{padding-top:0;border:none}
+#entry .dictSection h3,#entry .localDef h3{margin-bottom:8px}
+#entry .approx{font-size:.75rem;font-weight:400;color:var(--mute)}
+#entry .otherSenses>div,#entry .personal>div,#entry .definition{font-size:.92rem;line-height:1.77;white-space:pre-line;color:var(--ink);margin:0}
+#entry .notFound{margin:18px 0;font-size:.9rem}
+#entry .inlineTerm{font:inherit;display:inline;padding:0;min-height:0;margin:0;white-space:normal;line-height:inherit;color:inherit;border-radius:2px;vertical-align:baseline;cursor:pointer}
+#entry :is(.aiSense,.relatedBody,.otherSenses,.definition,.personal) .inlineTerm{color:var(--accent-link);text-decoration:underline dotted;text-underline-offset:3px}
+#entry .inlineTerm:hover,#entry .inlineTerm:focus-visible{color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;background-color:var(--tint)}
+#entry .relatedRow{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+#entry .relatedRow:last-child{margin-bottom:0}
+#entry .level{font-weight:500;font-size:.75rem;padding:3px 7px;line-height:1.35;border-radius:6px;white-space:nowrap;color:var(--mute);background:var(--field)}
+#entry .relatedBody{flex:1;min-width:0;color:var(--mute);font-size:.84rem;line-height:1.55}
+#entry .jump{padding:0;display:inline;white-space:normal;text-align:left;word-break:normal;overflow-wrap:anywhere;line-height:1.38;min-height:28px;font-weight:600;font-size:1.01rem;color:var(--accent-link);border-radius:4px}
+#entry .jump .glyph{width:13px;height:13px;vertical-align:-.04em;margin-left:4px;stroke-width:2}
+#entry .jump:hover{text-decoration:underline;text-underline-offset:3px;background:transparent}
+#entry .quote p{font:1.06rem/1.58 var(--font-serif);margin:0 0 7px;user-select:text}
+#entry .quote small{font-size:.76rem;display:block;color:var(--mute)}
+#entry .quote mark{color:inherit;padding:0 1px;background:var(--selection);border-radius:3px}
+#entry details summary{font-size:.85rem;color:var(--accent-link);padding:5px 0;cursor:pointer}
+#entry details[open] summary{margin-bottom:7px}
+#entry .link{font-size:.85rem}
+#dialogBody .configState{display:flex;align-items:center;gap:6px;color:var(--accent-link);font-weight:600}
+#dialogBody .newKey{display:block;margin-top:18px;font-size:.9rem;font-weight:500}
+@media(max-width:1000px){#entry .english{font-size:1.81rem}#entry .relatedRow{gap:8px}}
+
+.provider,.keyActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.provider{justify-content:space-between;padding:12px 0 0;font-weight:600}
+.provider span,.keyActions small,#dialogBody .keyNote{color:var(--mute);font-size:.82rem;font-weight:400}
+.keyActions{margin:8px 0 14px}
+.keyActions button,#pressOptions{color:var(--accent-link);font-size:.84rem}
+.keyActions button:not(.outlined){padding:5px 0}
+#dialogBody .keyNote{margin:8px 0}
+#testResult{flex:1;line-height:1.5}
+#dialogBody:has(#apiKey) p{line-height:1.6}
+#dialogBody:has(#apiKey){margin:12px 0}

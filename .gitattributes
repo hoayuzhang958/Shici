@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.whl binary
+*.dll binary
+*.sqlite binary
+*.zip binary
+*.ico binary
+*.bcmap binary
+*.wasm binary
+*.pfb binary
+*.ttf binary
+*.icc binary
+*.png binary

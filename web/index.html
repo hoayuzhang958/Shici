@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://books.example; font-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lookup.css">
+<link rel="stylesheet" href="billing.css">
+<link rel="stylesheet" href="press.css">
+<title>拾词</title>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#146556"/><path d="M7.5 10q5.5-.6 9.2 2.7v15q-4-3-9.2-2.6zM28.5 10q-5.5-.6-9.2 2.7v15q4-3 9.2-2.6z" fill="#fcfcf4"/><path d="M21.8 6.5h4.3v11l-2.15-1.8-2.15 1.8z" fill="#f5b754"/></svg>拾词</div>
+  <nav aria-label="主导航">
+    <button data-view="reader" class="on" aria-current="page"><i data-i="book"></i>阅读</button>
+    <button data-view="words"><i data-i="bookmark"></i>生词本</button>
+    <button data-view="review"><i data-i="layers"></i>复习<span id="due" hidden></span></button>
+    <button data-view="billing"><i data-i="meter"></i>用量</button>
+  </nav>
+  <button id="reminder" title="每日复习提醒"><i data-i="bell"></i><span>复习提醒</span></button>
+</header>
+<main id="reader" class="page">
+  <aside id="shelf">
+    <div class="import">
+      <button id="pick" class="primary"><i data-i="plus"></i>导入文件</button>
+      <button id="paste" title="粘贴英文，Ctrl + V"><i data-i="paste"></i>粘贴文本</button>
+    </div>
+    <section id="press" aria-label="今日外刊">
+      <div class="line issueHead"><h2 id="issueTitle">今日外刊</h2>
+        <button id="pressOptions" type="button">来源</button><button id="swapIssue" type="button" disabled><i data-i="refresh"></i><span>换一篇</span></button>
+      </div>
+      <button id="issue" type="button" hidden><span id="issueSource"></span><strong id="issueName" lang="en"></strong><span id="issueInfo"></span></button>
+      <p id="issueNote" role="status">正在准备外刊…</p>
+    </section>
+    <div class="sectionName">我的书架</div>
+    <div id="books"></div>
+    <div class="dropHint"><i data-i="upload"></i><b>拖入文件即可阅读</b><span>Word · PDF · TXT</span></div>
+  </aside>
+  <section id="paper">
+    <div class="toolbar">
+      <button id="fold" class="icon" title="显示或收起书架"><i data-i="rail"></i></button>
+      <button id="issueShortcut" class="icon" title="打开今日外刊"><i data-i="news"></i></button>
+      <span id="booktitle"></span>
+      <select id="chapters" title="跳到指定篇目" hidden></select>
+      <div id="paging" hidden>
+        <button id="prev" class="icon" title="上一页"><i data-i="left"></i></button>
+        <input id="pageNo" type="text" inputmode="numeric" aria-label="页码"><span id="total"></span>
+        <button id="next" class="icon" title="下一页"><i data-i="right"></i></button>
+      </div>
+      <div class="size"><button id="less" title="缩小字号或页面">A−</button><button id="more" title="放大字号或页面">A+</button></div>
+      <button id="rightToggle" class="icon" title="显示或收起词典"><i data-i="dict"></i></button>
+    </div>
+    <div id="scroll" tabindex="0">
+      <article id="content" lang="en"></article>
+    </div>
+  </section>
+  <aside id="panel">
+    <div class="dictbar">
+      <button class="icon" id="historyBack" title="返回上一个词 (Alt + ←)" disabled><i data-i="left"></i></button>
+      <button class="icon" id="historyForward" title="前进 (Alt + →)" disabled><i data-i="right"></i></button>
+      <h2>查词</h2>
+      <button class="icon" id="aiSettings" title="DeepSeek 精查设置"><i data-i="options"></i></button>
+      <button class="icon" id="hideDict" title="收起词典"><i data-i="close"></i></button>
+    </div>
+    <form id="search" class="searchbox"><i data-i="search"></i><input id="query" maxlength="150" autocomplete="off" placeholder="输入单词或词组" aria-label="查词">
+      <button type="submit" class="icon" title="查询"><i data-i="enter"></i></button></form>
+    <div id="entry" aria-live="polite" aria-label="查词结果"></div>
+  </aside>
+</main>
+<main class="page" id="words" hidden>
+  <div class="wrap">
+    <div class="line heading"><h1>生词本</h1><button class="outlined" id="export"><i data-i="download"></i>导出 CSV</button></div>
+    <div class="line filters">
+      <div id="filters"><button data-type="all" class="on">全部</button><button data-type="single">单词</button><button data-type="phrase">词组</button></div>
+      <div class="searchbox"><i data-i="search"></i><input id="filter" placeholder="查找单词、词组或释义" aria-label="筛选收藏"></div>
+    </div>
+    <div id="wordList"></div>
+  </div>
+</main>
+<main class="page" id="review" hidden><div class="reviewBox" id="reviewBox"></div></main>
+<main class="page" id="billing" hidden>
+  <div class="wrap">
+    <div class="line billHeading"><h1>用量与费用</h1><button class="outlined" id="limitSettings"><i data-i="options"></i>预算设置</button></div>
+    <div id="billRanges" role="group" aria-label="统计范围">
+      <button data-period="day">今日</button><button data-period="week">近 7 天</button>
+      <button data-period="thirty">近 30 天</button><button data-period="month">本月</button>
+    </div>
+    <div id="billingReport"></div>
+  </div>
+</main>
+<dialog id="modal"><form id="modalForm"><div class="line"><h2 id="dialogTitle"></h2><button type="button" class="icon cancel" title="关闭"><i data-i="close"></i></button></div>
+  <div id="dialogBody"></div><div id="dialogError" role="alert"></div>
+  <footer><button class="cancel outlined" type="button">取消</button><button id="ok" class="primary" type="submit">确定</button></footer>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden><div><i data-i="upload"></i>松开鼠标，导入到书架</div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
